@@ -20,8 +20,9 @@ const outputDir = path.join(os.tmpdir(), "sublyai-outputs");
 fs.mkdirSync(uploadDir, { recursive: true });
 fs.mkdirSync(outputDir, { recursive: true });
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
+const openai = process.env.OPENAI_API_KEY
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  : null;
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadDir),
   filename: (_req, _file, cb) =>
